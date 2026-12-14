@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Q4季度预算执行与成本核算总表.xlsx - Excel</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; user-select:none; font-family:"Microsoft YaHei",sans-serif; }
+  body { background:#F3F4F6; color:#111827; overflow:hidden; }
+  .topbar { background:#107C41; color:#fff; height:38px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; font-size:13px; font-weight:600; }
+  .ribbon { background:#F8FAFC; border-bottom:1px solid #CBD5E1; padding:8px 16px; display:flex; gap:18px; align-items:center; font-size:12px; color:#334155; }
+  .fbar { background:#FFFFFF; border-bottom:1px solid #CBD5E1; height:30px; display:flex; align-items:center; padding:0 12px; font-size:12px; color:#475569; gap:10px; }
+  .boss-btn { background:#EF4444; color:#fff; border:none; padding:4px 12px; border-radius:4px; font-weight:700; cursor:pointer; }
+  .boss-btn.safe { background:#107C41; }
+  canvas { display:block; width:100vw; height:calc(100vh - 102px); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span id="docTitle">📊 2026_Q4部门成本预算执行与利润核算总表_终版.xlsx — 已保存</span>
+  <div>
+    <span style="margin-right:12px;opacity:0.9;">按 [空格键 Space] 0.05秒瞬切老板防御态</span>
+    <button id="bossBtn" class="boss-btn" onclick="toggleBoss()">🚨 摸鱼暴击刷词态 (Space瞬切)</button>
+  </div>
+</div>
+<div class="ribbon">
+  <b>文件</b><span>开始</span><span>插入</span><span>页面布局</span><span>公式</span><span>数据</span><span>审阅</span><span>视图</span>
+  <span style="margin-left:auto;color:#107C41;font-weight:700;" id="statusTag">⚡ AI 助教蜂群连击刷词中 · COMBO x28</span>
+</div>
+<div class="fbar">
+  <b style="background:#E2E8F0;padding:2px 8px;border-radius:3px;">F8</b>
+  <i>fx</i>
+  <span id="formulaText">=SUMIFS(D4:D28, B4:B28, "研发中心", C4:C28, ">=2026-10-01")</span>
+</div>
+<canvas id="c"></canvas>
+<script>
+
+// === Built-in 24-Agent CursorSwarm Visualization Engine ===
+class AgentSwarmOverlay {
+  constructor(roles, count = 22) {
+    this.roles = roles;
+    this.palette = [
+      '#FF3B6B', '#00E5FF', '#7CFF00', '#FFB800', '#B366FF',
+      '#FF6B2B', '#00FFA3', '#388BFF', '#FF47DA', '#FFE600'
+    ];
+    this.agents = [];
+    for (let k = 0; k < count; k++) {
+      const col = this.palette[k % this.palette.length];
+      const tag = String(k + 1).padStart(2, '0') + ' ' + roles[k % roles.length];
+      this.agents.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        tx: Math.random() * window.innerWidth,
+        ty: Math.random() * window.innerHeight,
+        vx: 0, vy: 0,
+        color: col,
+        tag: tag,
+        speed: 0.08 + (k % 7) * 0.018,
+        clickPulse: 0,
+        timer: Math.floor(Math.random() * 25)
+      });
+    }
+    this.enabled = true;
+    this.ripples = [];
+  }
+  setTargetsAround(cx, cy, rx, ry) {
+    for (const a of this.agents) {
+      a.tx = cx + (Math.random() - 0.5) * 2 * rx;
+      a.ty = cy + (Math.random() - 0.5) * 2 * ry;
+    }
+  }
+  step(w, h, targetCallback) {
+    if (!this.enabled) return;
+    for (let idx = 0; idx < this.agents.length; idx++) {
+      const a = this.agents[idx];
+      a.timer--;
+      const dx = a.tx - a.x, dy = a.ty - a.y;
+      a.x += dx * a.speed;
+      a.y += dy * a.speed;
+      if (a.timer <= 0 || (dx * dx + dy * dy < 140)) {
+        a.clickPulse = 1.0;
+        this.ripples.push({ x: a.x, y: a.y, r: 3, alpha: 0.9, color: a.color });
+        if (targetCallback) {
+          const pt = targetCallback(idx, a, w, h);
+          if (pt) { a.tx = pt.x; a.ty = pt.y; }
+        } else {
+          a.tx = w * (0.12 + Math.random() * 0.76);
+          a.ty = h * (0.12 + Math.random() * 0.76);
+        }
+        a.timer = 14 + Math.floor(Math.random() * 26);
+      }
+      if (a.clickPulse > 0) a.clickPulse = Math.max(0, a.clickPulse - 0.08);
+    }
+    for (let r = this.ripples.length - 1; r >= 0; r--) {
+      this.ripples[r].r += 2.2;
+      this.ripples[r].alpha -= 0.055;
+      if (this.ripples[r].alpha <= 0) this.ripples.splice(r, 1);
+    }
+  }
+  draw(ctx) {
+    if (!this.enabled) return;
+    ctx.save();
+    // Cooperative laser mesh lines between nearby active cursors
+    ctx.lineWidth = 1.1;
+    for (let a = 0; a < this.agents.length; a += 2) {
+      const p1 = this.agents[a], p2 = this.agents[(a + 1) % this.agents.length];
+      const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      if (dist < 340) {
+        ctx.strokeStyle = p1.color + '44';
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+    }
+    // Click ripples
+    for (const rp of this.ripples) {
+      ctx.strokeStyle = rp.color;
+      ctx.globalAlpha = Math.max(0, rp.alpha);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // Draw crisp vector pointer + role pill badge
+    ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+    for (const a of this.agents) {
+      const sc = 1.0 - a.clickPulse * 0.18;
+      ctx.save();
+      ctx.translate(a.x, a.y);
+      ctx.scale(sc, sc);
+      // Pointer triangle
+      ctx.fillStyle = a.color;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 19);
+      ctx.lineTo(5.5, 14.5);
+      ctx.lineTo(10.5, 22);
+      ctx.lineTo(13.5, 20.2);
+      ctx.lineTo(8.5, 13);
+      ctx.lineTo(15, 13);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Pill badge
+      const tw = ctx.measureText(a.tag).width + 14;
+      const bx = 14, by = 16;
+      ctx.fillStyle = 'rgba(12, 15, 24, 0.88)';
+      ctx.strokeStyle = a.color;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, tw, 22, 11);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(a.tag, bx + 7, by + 15);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight - 102;
+window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight - 102; });
+
+const WORDS = [
+  ['resilient','adj. 抗压的；迅速恢复的'],['leverage','v. 撬动；充分利用'],['paradigm','n. 范式；核心模型'],
+  ['mitigate','v. 缓解；降低风险'],['unprecedented','adj. 史无前例的'],['lucrative','adj. 高利润的；赚钱的'],
+  ['scrutinize','v. 严密审查；细看'],['momentum','n. 增长势头；动量'],['ambiguous','adj. 模棱两可的'],
+  ['benchmark','n. 行业标杆；基准'],['streamline','v. 精简流程；提效'],['incentive','n. 激励机制；奖金']
+];
+
+let bossSafe = false, combo = 12, tick = 0;
+const cols = 8, rows = 15;
+const cellState = [];
+for (let r = 0; r < rows; r++) {
+  for (let c = 0; c < cols; c++) {
+    const w = WORDS[(r * cols + c) % WORDS.length];
+    cellState.push({
+      r, c, word: w[0], mean: w[1],
+      revealed: Math.random() < 0.25,
+      flash: 0,
+      num: (12800 + ((r * 17 + c * 31) % 89) * 1450).toLocaleString() + '.00'
+    });
+  }
+}
+const bursts = [];
+const swarm = new AgentSwarmOverlay(['高频考点','词根拆解','错题标记','记忆强化','连击暴击','进度同步'], 18);
+
+function triggerCell(cell, color) {
+  if (bossSafe) return;
+  cell.revealed = !cell.revealed;
+  cell.flash = 1.0;
+  combo++;
+  document.getElementById('statusTag').textContent = `⚡ AI 助教蜂群连击刷词中 · COMBO x${combo}`;
+  const cw = (W - 50) / cols, ch = (H - 28) / rows;
+  const cx = 50 + cell.c * cw + cw/2, cy = 28 + cell.r * ch + ch/2;
+  for (let k = 0; k < 12; k++) {
+    const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 6;
+    bursts.push({ x: cx, y: cy, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: 1, col: color || '#107C41' });
+  }
+}
+
+function toggleBoss() {
+  bossSafe = !bossSafe;
+  swarm.enabled = !bossSafe;
+  const btn = document.getElementById('bossBtn');
+  if (bossSafe) {
+    btn.textContent = '✅ 正经财务核算报表态 (老板0察觉)';
+    btn.classList.add('safe');
+    document.getElementById('statusTag').textContent = '就绪 · 自动重算完成 (误差 0.00%)';
+  } else {
+    btn.textContent = '🚨 摸鱼暴击刷词态 (Space瞬切)';
+    btn.classList.remove('safe');
+  }
+}
+
+// Auto demonstrate instant Boss Key flip every 5.5s for dramatic video hook
+setInterval(() => {
+  toggleBoss();
+  if (bossSafe) setTimeout(toggleBoss, 1700);
+}, 6200);
+
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); toggleBoss(); }
+});
+canvas.addEventListener('click', e => {
+  const rect = canvas.getBoundingClientRect();
+  const cw = (W - 50) / cols, ch = (H - 28) / rows;
+  const c = Math.floor((e.clientX - rect.left - 50) / cw);
+  const r = Math.floor((e.clientY - rect.top - 28) / ch);
+  const found = cellState.find(x => x.r === r && x.c === c);
+  if (found) triggerCell(found, '#FF3B6B');
+});
+
+const HEADERS = ['A 科目编码','B 业务部门','C 预算科目','D Q3实际发生','E Q4预算额度','F Q4累计执行','G 同比偏差率','H 审计状态'];
+const DEPTS = ['华东运营一部','算法研发中心','品牌市场部','供应链管理部','大客户销售部'];
+
+function loop() {
+  tick++;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, W, H);
+  const cw = (W - 50) / cols, ch = (H - 28) / rows;
+
+  // Column header bar
+  ctx.fillStyle = '#F1F5F9';
+  ctx.fillRect(0, 0, W, 28);
+  ctx.fillRect(0, 0, 50, H);
+  ctx.strokeStyle = '#CBD5E1';
+  ctx.lineWidth = 1;
+  ctx.font = 'bold 12px "Microsoft YaHei"';
+  ctx.fillStyle = '#334155';
+  ctx.textAlign = 'center';
+  for (let c = 0; c < cols; c++) {
+    const x = 50 + c * cw;
+    ctx.strokeRect(x, 0, cw, 28);
+    ctx.fillText(HEADERS[c], x + cw/2, 18);
+  }
+  for (let r = 0; r < rows; r++) {
+    const y = 28 + r * ch;
+    ctx.strokeRect(0, y, 50, ch);
+    ctx.fillStyle = '#475569';
+    ctx.fillText(String(r + 1), 25, y + ch/2 + 4);
+  }
+
+  // Grid cells
+  for (const cell of cellState) {
+    const x = 50 + cell.c * cw, y = 28 + cell.r * ch;
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.strokeRect(x, y, cw, ch);
+
+    if (bossSafe) {
+      // 100% authentic corporate financial table
+      ctx.fillStyle = (cell.r === rows - 1) ? '#ECFDF5' : '#FFFFFF';
+      ctx.fillRect(x+1, y+1, cw-2, ch-2);
+      ctx.fillStyle = '#1E293B';
+      ctx.font = (cell.r === rows - 1) ? 'bold 12px "Microsoft YaHei"' : '12px "Microsoft YaHei"';
+      let txt = cell.num;
+      if (cell.c === 0) txt = 'FIN-2026-' + String(cell.r + 101);
+      else if (cell.c === 1) txt = DEPTS[cell.r % DEPTS.length];
+      else if (cell.c === 2) txt = (cell.r % 2 === 0) ? '云算力与渠道投放费' : '研发人力与专项补贴';
+      else if (cell.c === 6) { txt = (cell.r % 3 === 0 ? '+4.82%' : '-2.15%'); ctx.fillStyle = cell.r % 3 === 0 ? '#059669' : '#DC2626'; }
+      else if (cell.c === 7) { txt = '✓ 已核对无误'; ctx.fillStyle = '#107C41'; }
+      ctx.textAlign = cell.c >= 3 && cell.c <= 5 ? 'right' : 'center';
+      ctx.fillText(txt, cell.c >= 3 && cell.c <= 5 ? x + cw - 12 : x + cw/2, y + ch/2 + 4);
+    } else {
+      // Gamified neon flashcard cell mode
+      if (cell.flash > 0) cell.flash = Math.max(0, cell.flash - 0.05);
+      if (cell.revealed) {
+        ctx.fillStyle = `rgba(16, 124, 65, ${0.12 + cell.flash * 0.35})`;
+        ctx.fillRect(x+1, y+1, cw-2, ch-2);
+        ctx.strokeStyle = '#10B981';
+        ctx.strokeRect(x+1.5, y+1.5, cw-3, ch-3);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#065F46';
+        ctx.font = 'bold 13px "Microsoft YaHei"';
+        ctx.fillText(cell.word, x + cw/2, y + ch/2 - 2);
+        ctx.fillStyle = '#047857';
+        ctx.font = '11px "Microsoft YaHei"';
+        ctx.fillText(cell.mean, x + cw/2, y + ch/2 + 13);
+      } else {
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '12px Consolas, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(cell.num, x + cw - 12, y + ch/2 + 4);
+      }
+    }
+  }
+
+  if (!bossSafe) {
+    swarm.step(W, H, (idx) => {
+      const target = cellState[Math.floor(Math.random() * cellState.length)];
+      triggerCell(target, swarm.agents[idx].color);
+      return { x: 50 + target.c * cw + cw/2, y: 28 + target.r * ch + ch/2 };
+    });
+    for (let b = bursts.length - 1; b >= 0; b--) {
+      const p = bursts[b];
+      p.x += p.vx; p.y += p.vy; p.life -= 0.05;
+      if (p.life <= 0) { bursts.splice(b, 1); continue; }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    swarm.draw(ctx);
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
