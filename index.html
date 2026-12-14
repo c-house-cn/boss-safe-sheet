@@ -59,7 +59,7 @@ class AgentSwarmOverlay {
         timer: Math.floor(Math.random() * 25)
       });
     }
-    this.enabled = true;
+    this.enabled = false;
     this.ripples = [];
   }
   setTargetsAround(cx, cy, rx, ry) {
@@ -312,6 +312,7 @@ function loop() {
   }
 
   if (!bossSafe) {
+    if (tick % 9 === 0) { const target = cellState[Math.floor(Math.random() * cellState.length)]; triggerCell(target, '#10B981'); }
     swarm.step(W, H, (idx) => {
       const target = cellState[Math.floor(Math.random() * cellState.length)];
       triggerCell(target, swarm.agents[idx].color);
